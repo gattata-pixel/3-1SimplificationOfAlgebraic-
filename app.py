@@ -251,6 +251,17 @@ def markdown_to_docx(md_text, is_exam=False):
             if is_exam:
                 apply_exam_layout(out, header_paras=2, blank_lines=4)
 
+            # Word「中等」邊界：上下 1 英吋、左右 0.75 英吋。
+            # 在試卷分節完成後套用，確保標題區、雙欄題目區與詳解皆一致。
+            from docx.shared import Inches
+            doc = Document(out)
+            for section in doc.sections:
+                section.top_margin = Inches(1)
+                section.bottom_margin = Inches(1)
+                section.left_margin = Inches(0.75)
+                section.right_margin = Inches(0.75)
+            doc.save(out)
+
             with open(out, "rb") as f:
                 return f.read()
 
