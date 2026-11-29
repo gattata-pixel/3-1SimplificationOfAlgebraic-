@@ -287,7 +287,7 @@ def markdown_to_docx(md_text, is_exam=False):
 def main():
     st.set_page_config(page_title="代數式的化簡出題機", page_icon="🧮", layout="wide")
     st.title("🧮 代數式的化簡出題機")
-    st.write("115 學年度・國中數學第一冊・3-1 代數式的化簡")
+    st.write("115 學年度・康軒國中數學第一冊・3-1 代數式的化簡")
     st.caption("已核對教材資料庫。依單元觀念隨機產生原創練習題，非教材原題逐字重製；不含解方程式、因式分解或二次式運算。")
     st.sidebar.header("⚙️ 題目設定")
     question_type = st.sidebar.selectbox("題目類型", ["混合題型"] + QUESTION_TYPES)
