@@ -1,5 +1,6 @@
 import os
 import random
+import re
 import shutil
 import subprocess
 import tempfile
@@ -17,6 +18,15 @@ QUESTION_TYPES = ["文字符號列式", "乘除簡記", "代數式的值", "合�
 
 def math_inline(value):
     return r"\(" + str(value) + r"\)"
+
+
+def render_math_markdown(text):
+    """僅於網頁呈現時轉成 Streamlit 支援的公式分隔符，不改動 Word 來源。"""
+    text = re.sub(r"\\\[(.*?)\\\]", lambda match: "$$" + match.group(1) + "$$",
+                  text, flags=re.DOTALL)
+    text = re.sub(r"\\\((.*?)\\\)", lambda match: "$" + match.group(1) + "$",
+                  text, flags=re.DOTALL)
+    st.markdown(text)
 
 
 def signed_sum(parts):
@@ -302,10 +312,11 @@ def main():
     for i,item in enumerate(items,1):
         with st.container(border=True):
             st.markdown(f"**第 {i} 題・{item['kind']}**")
-            st.markdown(item["question_text"])
+            render_math_markdown(item["question_text"])
             with st.expander("查看答案與解題步驟"):
-                st.markdown("**答案：** " + math_inline(item["answer_latex"]))
-                st.markdown(item["steps"])
+                st.markdown("**答案：**")
+                st.latex(item["answer_latex"])
+                render_math_markdown(item["steps"])
     st.divider()
     st.subheader("📄 匯出 Word")
     if not find_pandoc():
